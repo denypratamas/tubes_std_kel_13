@@ -1,0 +1,1 @@
+jujur belum kepikiran nulis apa.
