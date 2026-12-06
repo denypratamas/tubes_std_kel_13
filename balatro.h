@@ -99,6 +99,9 @@ struct Joker {
     bool conditional;
     HandType requiredHand;
 
+    bool requireSuit;     
+    Suit requiredSuit;
+
     int price;
 };
 
@@ -261,7 +264,7 @@ Score calculateBaseScore(Game G, HandType type);
 void applyCardScore(Deck D, HandType type,
                     Score &S);
 
-void applyJokerEffects(JokerList L, HandType type,
+void applyJokerEffects(JokerList L, Deck D, HandType type,
                        Score &S);
 
 Score calculateFinalScore(Game G, HandType type);
