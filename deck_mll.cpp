@@ -162,3 +162,84 @@ void clearDeck(Deck &D) {
     }
     D.first = NULL;
 }
+
+void initializeStandardDeck(Deck &D) {
+    clearDeck(D);
+    Suit suits[4] = {HEART, DIAMOND, CLUB, SPADE};
+    int idCounter = 1;
+
+    for (int s = 0; s < 4; s++) {
+        adrSuit suitNode = createSuit(suits[s]);
+        insertSuit(D, suitNode);
+
+        for (int r = 2; r <= 14; r++) {
+            infotypeCard c;
+            c.id = idCounter++;
+            c.rank = r;
+            c.suit = suits[s];
+            c.status = IN_DECK;
+            c.selected = false;
+            insertCard(suitNode, createCard(c));
+        }
+    }
+}
+
+void drawCards(Deck &D, int amount) {
+    int currentHand = countCardsByStatus(D, IN_HAND);
+    if (currentHand >= MAX_HAND || amount <= 0) return;
+
+    if (currentHand + amount > MAX_HAND) {
+        amount = MAX_HAND - currentHand;
+    }
+
+    for (int i = 0; i < amount; i++) {
+        int available = countCardsByStatus(D, IN_DECK);
+        if (available == 0) break;
+
+        int targetIdx = rand() % available;
+        int currentIdx = 0;
+        bool drawn = false;
+
+        adrSuit P = D.first;
+        while (P != NULL && !drawn) {
+            adrCard C = P->firstChild;
+            while (C != NULL && !drawn) {
+                if (C->info.status == IN_DECK) {
+                    if (currentIdx == targetIdx) {
+                        C->info.status = IN_HAND;
+                        C->info.selected = false;
+                        drawn = true;
+                    }
+                    currentIdx++;
+                }
+                C = C->next;
+            }
+            P = P->next;
+        }
+    }
+}
+
+void showHand(Deck D) {
+    cout << "Hand saat ini (" << countCardsByStatus(D, IN_HAND) << "/" << MAX_HAND << "):" << endl;
+    adrSuit P = D.first;
+    bool empty = true;
+    while (P != NULL) {
+        adrCard C = P->firstChild;
+        while (C != NULL) {
+            if (C->info.status == IN_HAND) {
+                empty = false;
+                cout << "  [ID:" << C->info.id << "] "
+                     << rankToString(C->info.rank) << " " << suitToString(C->info.suit);
+                if (C->info.selected) {
+                    cout << " <-- SELECTED";
+                }
+                cout << endl;
+            }
+            C = C->next;
+        }
+        P = P->next;
+    }
+    if (empty) {
+        cout << "  (Tidak ada kartu di hand)" << endl;
+    }
+}
