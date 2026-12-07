@@ -1,0 +1,29 @@
+#include "balatro.h"
+
+void initializeHandTypes(Game &G) {
+    G.handTypes[HIGH_CARD]       = {HIGH_CARD, "High Card", 5, 1, 1};
+    G.handTypes[PAIR]            = {PAIR, "Pair", 10, 2, 1};
+    G.handTypes[TWO_PAIR]        = {TWO_PAIR, "Two Pair", 20, 2, 1};
+    G.handTypes[THREE_OF_A_KIND] = {THREE_OF_A_KIND, "Three of a Kind", 30, 3, 1};
+    G.handTypes[STRAIGHT]        = {STRAIGHT, "Straight", 30, 4, 1};
+    G.handTypes[FLUSH]           = {FLUSH, "Flush", 35, 4, 1};
+    G.handTypes[FULL_HOUSE]      = {FULL_HOUSE, "Full House", 40, 4, 1};
+    G.handTypes[FOUR_OF_A_KIND]  = {FOUR_OF_A_KIND, "Four of a Kind", 60, 7, 1};
+    G.handTypes[STRAIGHT_FLUSH]  = {STRAIGHT_FLUSH, "Straight Flush", 100, 8, 1};
+}
+
+int getSelectedCards(Deck D, adrCard cards[]) {
+    int n = 0;
+    adrSuit P = D.first;
+    while (P != NULL) {
+        adrCard C = P->firstChild;
+        while (C != NULL) {
+            if (C->info.status == IN_HAND && C->info.selected && n < MAX_PLAY) {
+                cards[n++] = C;
+            }
+            C = C->next;
+        }
+        P = P->next;
+    }
+    return n;
+}
