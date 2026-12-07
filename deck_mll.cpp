@@ -243,3 +243,39 @@ void showHand(Deck D) {
         cout << "  (Tidak ada kartu di hand)" << endl;
     }
 }
+
+bool selectCard(Deck &D, int id) {
+    adrCard C = searchCard(D, id);
+    if (C == NULL) {
+        return false;
+    }
+    if (C->info.status != IN_HAND) {
+        return false;
+    }
+    if (C->info.selected) {
+        return false;
+    }
+    if (countSelectedCards(D) >= MAX_PLAY) {
+        return false;
+    }
+
+    C->info.selected = true;
+    return true;
+}
+
+bool deselectCard(Deck &D, int id) {
+    adrCard C = searchCard(D, id);
+    if (C == NULL) {
+        return false;
+    }
+    if (C->info.status != IN_HAND){
+        return false;
+    }
+    if (!C->info.selected){
+        return false;
+    }
+
+    C->info.selected = false;
+    return true;
+}
+

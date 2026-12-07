@@ -1,4 +1,3 @@
-
 # Balatro: Poker Hand & Joker Scoring Simulator
 
 **Tugas Besar Mata Kuliah Struktur Data — Semester Ganjil 2026/2027**
@@ -31,7 +30,7 @@ Pemain ditantang untuk mencapai target skor pada setiap ronde ( **Blind** ) meng
 2. **Aksi Pemain:** Pada setiap giliran, pemain dapat memilih 1 hingga 5 kartu untuk:
    * **Play Hand:** Mengevaluasi kombinasi poker (9 kombinasi dari *High Card* hingga  *Straight Flush* ), menghitung nilai dasar dan kartu yang berkontribusi pada skor ( *scoring cards* ), lalu menerapkan efek seluruh Joker aktif secara berurutan dengan rumus:
      $$
-     \text{Skor Hand} = \text{Chips} \times \text{Mult}
+     \text {Skor Hand} = \text{Chips} \times \text{Mult}
      $$
    * **Discard:** Membuang kartu terpilih dan menarik kartu pengganti dari deck (maksimal 3 kali per Blind).
 3. **Progresi Blind & Shop:**
