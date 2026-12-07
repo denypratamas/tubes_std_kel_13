@@ -279,3 +279,16 @@ bool deselectCard(Deck &D, int id) {
     return true;
 }
 
+void clearSelection(Deck &D) {
+    adrSuit P = D.first;
+    while (P != NULL) {
+        adrCard C = P->firstChild;
+        while (C != NULL) {
+            if (C->info.status == IN_HAND) {
+                C->info.selected = false;
+            }
+            C = C->next;
+        }
+        P = P->next;
+    }
+}
