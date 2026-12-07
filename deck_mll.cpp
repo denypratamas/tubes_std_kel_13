@@ -292,3 +292,63 @@ void clearSelection(Deck &D) {
         P = P->next;
     }
 }
+
+int countSelectedCards(Deck D) {
+    int count = 0;
+    adrSuit P = D.first;
+    while (P != NULL) {
+        adrCard C = P->firstChild;
+        while (C != NULL) {
+            if (C->info.status == IN_HAND && C->info.selected) {
+                count++;
+            }
+            C = C->next;
+        }
+        P = P->next;
+    }
+    return count;
+}
+
+void discardSelectedCards(Game &G) {
+    if (G.blind.discardsRemaining <= 0) {
+        cout << "Jatah discard habis!" << endl;
+        return;
+    }
+    int selected = countSelectedCards(G.deck);
+    if (selected == 0) {
+        cout << "Pilih minimal 1 kartu untuk di-discard." << endl;
+        return;
+    }
+
+    int discardedCount = 0;
+    adrSuit P = G.deck.first;
+    while (P != NULL) {
+        adrCard C = P->firstChild;
+        while (C != NULL) {
+            if (C->info.status == IN_HAND && C->info.selected) {
+                C->info.status = DISCARDED;
+                C->info.selected = false;
+                discardedCount++;
+            }
+            C = C->next;
+        }
+        P = P->next;
+    }
+
+    G.blind.discardsRemaining--;
+    drawCards(G.deck, discardedCount);
+    cout << discardedCount << " kartu dibuang dan kartu pengganti telah ditarik." << endl;
+}
+
+void resetDeck(Deck &D) {
+    adrSuit P = D.first;
+    while (P != NULL) {
+        adrCard C = P->firstChild;
+        while (C != NULL) {
+            C->info.status = IN_DECK;
+            C->info.selected = false;
+            C = C->next;
+        }
+        P = P->next;
+    }
+}
