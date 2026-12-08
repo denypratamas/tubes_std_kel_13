@@ -89,3 +89,89 @@ bool isStraight(adrCard cards[], int n) {
     }
     return false;
 }
+
+HandType evaluatePokerHand(Deck D) {
+    adrCard cards[MAX_PLAY];
+    int n = getSelectedCards(D, cards);
+    if (n == 0) return HIGH_CARD;
+
+    int rankCount[15];
+    countRanks(cards, n, rankCount);
+
+    bool hasFour = false;
+    bool hasThree = false;
+    int pairCount = 0;
+
+    for (int r = 2; r <= 14; r++) {
+        if (rankCount[r] == 4) hasFour = true;
+        else if (rankCount[r] == 3) hasThree = true;
+        else if (rankCount[r] == 2) pairCount++;
+    }
+
+    bool flush = isFlush(cards, n);
+    bool straight = isStraight(cards, n);
+
+    if (straight && flush) return STRAIGHT_FLUSH;
+    if (hasFour) return FOUR_OF_A_KIND;
+    if (hasThree && pairCount == 1) return FULL_HOUSE;
+    if (flush) return FLUSH;
+    if (straight) return STRAIGHT;
+    if (hasThree) return THREE_OF_A_KIND;
+    if (pairCount == 2) return TWO_PAIR;
+    if (pairCount == 1) return PAIR;
+    return HIGH_CARD;
+}
+
+int getScoringCards(adrCard cards[], int n, HandType type, adrCard scoringCards[]) {
+    int count = 0;
+    if (n == 0) return 0;
+
+    // Kelima kartu ikut scoring pada kombinasi ini
+    if (type == STRAIGHT_FLUSH || type == FULL_HOUSE || type == FLUSH || type == STRAIGHT) {
+        for (int i = 0; i < n; i++) {
+            scoringCards[count++] = cards[i];
+        }
+        return count;
+    }
+
+    int rankCount[15];
+    countRanks(cards, n, rankCount);
+
+    if (type == FOUR_OF_A_KIND) {
+        for (int i = 0; i < n; i++) {
+            if (rankCount[cards[i]->info.rank] == 4) {
+                scoringCards[count++] = cards[i];
+            }
+        }
+    } else if (type == THREE_OF_A_KIND) {
+        for (int i = 0; i < n; i++) {
+            if (rankCount[cards[i]->info.rank] == 3) {
+                scoringCards[count++] = cards[i];
+            }
+        }
+    } else if (type == TWO_PAIR || type == PAIR) {
+        for (int i = 0; i < n; i++) {
+            if (rankCount[cards[i]->info.rank] == 2) {
+                scoringCards[count++] = cards[i];
+            }
+        }
+    } else {
+        // HIGH_CARD: hanya kartu dengan rank tertinggi yang dihitung
+        int maxIdx = 0;
+        for (int i = 1; i < n; i++) {
+            if (cards[i]->info.rank > cards[maxIdx]->info.rank) {
+                maxIdx = i;
+            }
+        }
+        scoringCards[count++] = cards[maxIdx];
+    }
+
+    return count;
+}
+
+void showPokerHandInfo(Game G, HandType type) {
+    PokerHand ph = G.handTypes[type];
+    cout << "Poker Hand: " << ph.name << " (Lv." << ph.level << ")"
+         << " | Base Chips: " << ph.baseChips
+         << " | Base Mult: " << ph.baseMult << endl;
+}
