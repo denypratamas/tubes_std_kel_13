@@ -48,3 +48,44 @@ void countSuits(adrCard cards[], int n, int suitCount[]) {
         suitCount[cards[i]->info.suit]++;
     }
 }
+
+bool isFlush(adrCard cards[], int n) {
+    if (n != 5) return false;
+    int suitCount[4];
+    countSuits(cards, n, suitCount);
+    for (int s = 0; s < 4; s++) {
+        if (suitCount[s] == 5) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool isStraight(adrCard cards[], int n) {
+    if (n != 5) return false;
+    int rankCount[15];
+    countRanks(cards, n, rankCount);
+
+    // Pastikan tidak ada rank yang kembar
+    for (int r = 2; r <= 14; r++) {
+        if (rankCount[r] > 1) return false;
+    }
+
+    // Kasus khusus Ace rendah: A-2-3-4-5
+    if (rankCount[14] == 1 && rankCount[2] == 1 &&
+        rankCount[3] == 1 && rankCount[4] == 1 && rankCount[5] == 1) {
+        return true;
+    }
+
+    // Kasus berurutan standar (termasuk 10-J-Q-K-A saat start = 10)
+    for (int start = 2; start <= 10; start++) {
+        if (rankCount[start] == 1 &&
+            rankCount[start + 1] == 1 &&
+            rankCount[start + 2] == 1 &&
+            rankCount[start + 3] == 1 &&
+            rankCount[start + 4] == 1) {
+            return true;
+        }
+    }
+    return false;
+}
