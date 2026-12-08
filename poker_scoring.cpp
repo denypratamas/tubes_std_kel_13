@@ -27,3 +27,24 @@ int getSelectedCards(Deck D, adrCard cards[]) {
     }
     return n;
 }
+
+void countRanks(adrCard cards[], int n, int rankCount[]) {
+    for (int r = 0; r <= 14; r++) {
+        rankCount[r] = 0;
+    }
+    for (int i = 0; i < n; i++) {
+        int r = cards[i]->info.rank;
+        if (r >= 2 && r <= 14) {
+            rankCount[r]++;
+        }
+    }
+}
+
+void countSuits(adrCard cards[], int n, int suitCount[]) {
+    for (int s = 0; s < 4; s++) {
+        suitCount[s] = 0;
+    }
+    for (int i = 0; i < n; i++) {
+        suitCount[cards[i]->info.suit]++;
+    }
+}
