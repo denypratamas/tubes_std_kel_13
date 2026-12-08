@@ -175,3 +175,23 @@ void showPokerHandInfo(Game G, HandType type) {
          << " | Base Chips: " << ph.baseChips
          << " | Base Mult: " << ph.baseMult << endl;
 }
+
+int getCardChips(Card C) {
+    if (C.rank >= 2 && C.rank <= 10) {
+        return C.rank;
+    }
+    if (C.rank >= 11 && C.rank <= 13) {
+        return 10;
+    }
+    if (C.rank == 14) {
+        return 11;
+    }
+}
+
+Score calculateBaseScore(Game G, HandType type) {
+    Score S;
+    S.chips = G.handTypes[type].baseChips;
+    S.mult = G.handTypes[type].baseMult;
+    S.total = S.chips * S.mult;
+    return S;
+}
