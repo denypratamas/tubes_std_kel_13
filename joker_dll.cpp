@@ -141,3 +141,25 @@ void insertAfterJoker(JokerList &L, adrJoker Prec, adrJoker P) {
     }
 }
 
+void deleteFirstJoker(JokerList &L, adrJoker &P) {
+    P = nullptr;
+
+    if (L.first == nullptr) {
+        L.last = nullptr;
+        return;
+    }
+
+    P = L.first;
+
+    if (L.first == L.last) {
+        L.first = nullptr;
+        L.last = nullptr;
+    } else {
+        L.first = P->next;
+        L.first->prev = nullptr;
+    }
+
+    P->next = nullptr;
+    P->prev = nullptr;
+}
+
