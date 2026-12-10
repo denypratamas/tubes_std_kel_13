@@ -94,7 +94,6 @@ void insertFirstJoker(JokerList &L, adrJoker P) {
     P->next = L.first;
 
     if (L.first == nullptr) {
-        // List sebelumnya kosong.
         L.first = P;
         L.last = P;
     } else {
@@ -112,7 +111,6 @@ void insertLastJoker(JokerList &L, adrJoker P) {
     P->prev = L.last;
 
     if (L.last == nullptr) {
-        // List sebelumnya kosong.
         L.first = P;
         L.last = P;
     } else {
@@ -142,3 +140,4 @@ void insertAfterJoker(JokerList &L, adrJoker Prec, adrJoker P) {
         L.last = P;
     }
 }
+
