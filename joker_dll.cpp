@@ -325,3 +325,77 @@ void clearJokerList(JokerList &L) {
     L.last = nullptr;
 }
 
+// Joker Mechanic
+
+bool isJokerActive(Joker J, HandType type) {
+    if (J.conditional) {
+        return J.requiredHand == type;
+    }
+
+    return true;
+}
+
+bool moveJokerLeft(JokerList &L, int id) {
+    adrJoker P = searchJoker(L, id);
+
+    if (P == nullptr || P == L.first) {
+        return false;
+    }
+
+    adrJoker Q = P->prev;
+    adrJoker beforeQ = Q->prev;
+    adrJoker afterP = P->next;
+
+    if (beforeQ != nullptr) {
+        beforeQ->next = P;
+    } else {
+        L.first = P;
+    }
+
+    P->prev = beforeQ;
+    P->next = Q;
+
+    Q->prev = P;
+    Q->next = afterP;
+
+    if (afterP != nullptr) {
+        afterP->prev = Q;
+    } else {
+        L.last = Q;
+    }
+
+    return true;
+}
+
+bool moveJokerRight(JokerList &L, int id) {
+    adrJoker P = searchJoker(L, id);
+
+    if (P == nullptr || P == L.last) {
+        return false;
+    }
+
+    adrJoker Q = P->next;
+    adrJoker beforeP = P->prev;
+    adrJoker afterQ = Q->next;
+
+    if (beforeP != nullptr) {
+        beforeP->next = Q;
+    } else {
+        L.first = Q;
+    }
+
+    Q->prev = beforeP;
+    Q->next = P;
+
+    P->prev = Q;
+    P->next = afterQ;
+
+    if (afterQ != nullptr) {
+        afterQ->prev = P;
+    } else {
+        L.last = P;
+    }
+
+    return true;
+}
+
