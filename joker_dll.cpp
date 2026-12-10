@@ -399,3 +399,58 @@ bool moveJokerRight(JokerList &L, int id) {
     return true;
 }
 
+bool buyJoker(Game &G, Joker data) {
+    if (data.price < 0) {
+        return false;
+    }
+
+    if (countJokers(G.jokers) >= MAX_JOKER) {
+        return false;
+    }
+
+    if (G.money < data.price) {
+        return false;
+    }
+
+    if (searchJoker(G.jokers, data.id) != nullptr) {
+        return false;
+    }
+
+    adrJoker P = createJoker(data);
+    if (P == nullptr) {
+        return false;
+    }
+
+    insertLastJoker(G.jokers, P);
+    G.money -= data.price;
+
+    return true;
+}
+
+bool sellJoker(Game &G, int id) {
+    adrJoker target = searchJoker(G.jokers, id);
+
+    if (target == nullptr || target->info.price < 0) {
+        return false;
+    }
+
+    adrJoker deleted = nullptr;
+
+    if (target == G.jokers.first) {
+        deleteFirstJoker(G.jokers, deleted);
+    } else if (target == G.jokers.last) {
+        deleteLastJoker(G.jokers, deleted);
+    } else {
+        deleteAfterJoker(G.jokers, target->prev, deleted);
+    }
+
+    if (deleted == nullptr) {
+        return false;
+    }
+
+    G.money += deleted->info.price / 2;
+
+    delete deleted;
+
+    return true;
+}
