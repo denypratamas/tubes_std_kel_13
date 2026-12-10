@@ -257,3 +257,17 @@ void applyJokerEffects(JokerList L, Deck D, HandType type, Score &S) {
     }
     S.total = S.chips * S.mult;
 }
+
+Score calculateFinalScore(Game G, HandType type) {
+    Score S = calculateBaseScore(G, type);
+    applyCardScore(G.deck, type, S);
+    applyJokerEffects(G.jokers, G.deck, type, S);
+    S.total = S.chips * S.mult;
+    return S;
+}
+
+void showScoreBreakdown(Score S) {
+    cout << "Final -> Chips: " << S.chips
+         << " | Mult: " << S.mult
+         << " | Hand Score: " << S.total << endl;
+}
