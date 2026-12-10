@@ -28,5 +28,49 @@ namespace {
     }
 }
 
+const char* jokerHandName(HandType type) {
+    switch (type) {
+        case HIGH_CARD:
+            return "High Card";
+        case PAIR:
+            return "Pair";
+        case TWO_PAIR:
+            return "Two Pair";
+        case THREE_OF_A_KIND:
+            return "Three of a Kind";
+        case STRAIGHT:
+            return "Straight";
+        case FLUSH:
+            return "Flush";
+        case FULL_HOUSE:
+            return "Full House";
+        case FOUR_OF_A_KIND:
+            return "Four of a Kind";
+        case STRAIGHT_FLUSH:
+            return "Straight Flush";
+        default:
+            return "Unknown Hand";
+    }
+}
 
+const char* jokerSuitName(Suit suit) {
+    switch (suit) {
+        case HEART:
+            return "Heart";
+        case DIAMOND:
+            return "Diamond";
+        case CLUB:
+            return "Club";
+        case SPADE:
+            return "Spade";
+        default:
+            return "Unknown Suit";
+    }
+}
+
+}
+
+void createJokerList(JokerList &L) {
+    L.first = nullptr;
+    L.last = nullptr;
 }
