@@ -195,3 +195,65 @@ Score calculateBaseScore(Game G, HandType type) {
     S.total = S.chips * S.mult;
     return S;
 }
+
+void applyCardScore(Deck D, HandType type, Score &S) {
+    adrCard cards[MAX_PLAY];
+    int n = getSelectedCards(D, cards);
+
+    adrCard scoring[MAX_PLAY];
+    int m = getScoringCards(cards, n, type, scoring);
+
+    cout << "Scoring Cards: ";
+    for (int i = 0; i < m; i++) {
+        int cChips = getCardChips(scoring[i]->info);
+        S.chips += cChips;
+        cout << rankToString(scoring[i]->info.rank) << " "
+             << suitToString(scoring[i]->info.suit) << " (+" << cChips << " Chips)";
+        if (i < m - 1) cout << ", ";
+    }
+    cout << endl;
+    S.total = S.chips * S.mult;
+}
+
+void applyJokerEffects(JokerList L, Deck D, HandType type, Score &S) {
+    adrCard cards[MAX_PLAY];
+    int n = getSelectedCards(D, cards);
+    adrCard scoring[MAX_PLAY];
+    int m = getScoringCards(cards, n, type, scoring);
+
+    // Traversal DLL dari kiri ke kanan (L.first -> L.last)
+    adrJoker P = L.first;
+    while (P != NULL) {
+        if (isJokerActive(P->info, type)) {
+            int triggerCount = 1;
+
+            // Khusus Joker bersyarat suit (misal Greedy Joker: +3 Mult per scoring card Diamond)
+            if (P->info.requireSuit) {
+                triggerCount = 0;
+                for (int i = 0; i < m; i++) {
+                    if (scoring[i]->info.suit == P->info.requiredSuit) {
+                        triggerCount++;
+                    }
+                }
+            }
+
+            for (int t = 0; t < triggerCount; t++) {
+                if (P->info.effect == ADD_CHIPS) {
+                    S.chips += P->info.value;
+                    cout << "  [Joker: " << P->info.name << "] +" << P->info.value
+                         << " Chips -> Chips: " << S.chips << endl;
+                } else if (P->info.effect == ADD_MULT) {
+                    S.mult += P->info.value;
+                    cout << "  [Joker: " << P->info.name << "] +" << P->info.value
+                         << " Mult -> Mult: " << S.mult << endl;
+                } else if (P->info.effect == MULTIPLY_MULT) {
+                    S.mult *= P->info.value;
+                    cout << "  [Joker: " << P->info.name << "] x" << P->info.value
+                         << " Mult -> Mult: " << S.mult << endl;
+                }
+            }
+        }
+        P = P->next;
+    }
+    S.total = S.chips * S.mult;
+}
