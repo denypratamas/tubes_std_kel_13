@@ -163,3 +163,163 @@ void deleteFirstJoker(JokerList &L, adrJoker &P) {
     P->prev = nullptr;
 }
 
+void deleteLastJoker(JokerList &L, adrJoker &P) {
+    P = nullptr;
+
+    if (L.last == nullptr) {
+        L.first = nullptr;
+        return;
+    }
+
+    P = L.last;
+
+    if (L.first == L.last) {
+        L.first = nullptr;
+        L.last = nullptr;
+    } else {
+        L.last = P->prev;
+        L.last->next = nullptr;
+    }
+
+    P->next = nullptr;
+    P->prev = nullptr;
+}
+
+void deleteAfterJoker(JokerList &L, adrJoker Prec, adrJoker &P) {
+    P = nullptr;
+
+    if (Prec == nullptr || !isNodeInJokerList(L, Prec) || Prec->next == nullptr) {
+        return;
+    }
+
+    P = Prec->next;
+    adrJoker afterP = P->next;
+
+    Prec->next = afterP;
+
+    if (afterP != nullptr) {
+        afterP->prev = Prec;
+    } else {
+        L.last = Prec;
+    }
+
+    P->next = nullptr;
+    P->prev = nullptr;
+}
+
+adrJoker searchJoker(JokerList L, int id) {
+    adrJoker P = L.first;
+
+    while (P != nullptr) {
+        if (P->info.id == id) {
+            return P;
+        }
+        P = P->next;
+    }
+
+    return nullptr;
+}
+
+void showJokers(JokerList L) {
+    if (L.first == nullptr) {
+        cout << "Joker list kosong." << endl;
+        return;
+    }
+
+    cout << "========== JOKER LIST (FIRST -> LAST) ==========" << endl;
+
+    adrJoker P = L.first;
+    int position = 1;
+
+    while (P != nullptr) {
+        cout << "Joker ke-" << position << endl;
+        cout << "  ID          : " << P->info.id << endl;
+        cout << "  Nama        : " << P->info.name << endl;
+        cout << "  Deskripsi   : " << P->info.description << endl;
+        cout << "  Effect      : " << jokerEffectName(P->info.effect) << endl;
+        cout << "  Value       : " << P->info.value << endl;
+        cout << "  Harga       : $" << P->info.price << endl;
+
+        cout << "  Kondisi     : ";
+        if (P->info.conditional) {
+            cout << jokerHandName(P->info.requiredHand);
+        } else {
+            cout << "Tidak ada syarat hand";
+        }
+
+        if (P->info.requireSuit) {
+            cout << ", Suit " << jokerSuitName(P->info.requiredSuit);
+        }
+        cout << endl << endl;
+
+        P = P->next;
+        position++;
+    }
+
+    cout << "=================================================" << endl;
+}
+
+void showJokersReverse(JokerList L) {
+    if (L.last == nullptr) {
+        cout << "Joker list kosong." << endl;
+        return;
+    }
+
+    cout << "========== JOKER LIST (LAST -> FIRST) ==========" << endl;
+
+    adrJoker P = L.last;
+    int position = countJokers(L);
+
+    while (P != nullptr) {
+        cout << "Joker ke-" << position << endl;
+        cout << "  ID          : " << P->info.id << endl;
+        cout << "  Nama        : " << P->info.name << endl;
+        cout << "  Deskripsi   : " << P->info.description << endl;
+        cout << "  Effect      : " << jokerEffectName(P->info.effect) << endl;
+        cout << "  Value       : " << P->info.value << endl;
+        cout << "  Harga       : $" << P->info.price << endl;
+
+        cout << "  Kondisi     : ";
+        if (P->info.conditional) {
+            cout << jokerHandName(P->info.requiredHand);
+        } else {
+            cout << "Tidak ada syarat hand";
+        }
+
+        if (P->info.requireSuit) {
+            cout << ", Suit " << jokerSuitName(P->info.requiredSuit);
+        }
+        cout << endl << endl;
+
+        P = P->prev;
+        position--;
+    }
+
+    cout << "=================================================" << endl;
+}
+
+int countJokers(JokerList L) {
+    int count = 0;
+    adrJoker P = L.first;
+
+    while (P != nullptr) {
+        count++;
+        P = P->next;
+    }
+
+    return count;
+}
+
+void clearJokerList(JokerList &L) {
+    adrJoker P = L.first;
+
+    while (P != nullptr) {
+        adrJoker nextP = P->next;
+        delete P;
+        P = nextP;
+    }
+
+    L.first = nullptr;
+    L.last = nullptr;
+}
+
