@@ -102,3 +102,22 @@ void insertFirstJoker(JokerList &L, adrJoker P) {
         L.first = P;
     }
 }
+
+void insertLastJoker(JokerList &L, adrJoker P) {
+    if (P == nullptr || isNodeInJokerList(L, P)) {
+        return;
+    }
+
+    P->next = nullptr;
+    P->prev = L.last;
+
+    if (L.last == nullptr) {
+        // List sebelumnya kosong.
+        L.first = P;
+        L.last = P;
+    } else {
+        L.last->next = P;
+        L.last = P;
+    }
+}
+
