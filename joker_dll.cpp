@@ -74,3 +74,31 @@ void createJokerList(JokerList &L) {
     L.first = nullptr;
     L.last = nullptr;
 }
+
+adrJoker createJoker(infotypeJoker data) {
+    adrJoker P = new ElmJoker;
+
+    P->info = data;
+    P->next = nullptr;
+    P->prev = nullptr;
+
+    return P;
+}
+
+void insertFirstJoker(JokerList &L, adrJoker P) {
+    if (P == nullptr || isNodeInJokerList(L, P)) {
+        return;
+    }
+
+    P->prev = nullptr;
+    P->next = L.first;
+
+    if (L.first == nullptr) {
+        // List sebelumnya kosong.
+        L.first = P;
+        L.last = P;
+    } else {
+        L.first->prev = P;
+        L.first = P;
+    }
+}
