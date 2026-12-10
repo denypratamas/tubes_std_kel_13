@@ -70,6 +70,8 @@ const char* jokerSuitName(Suit suit) {
 
 }
 
+// DOUBLY LINKED LIST JOKER
+
 void createJokerList(JokerList &L) {
     L.first = nullptr;
     L.last = nullptr;
