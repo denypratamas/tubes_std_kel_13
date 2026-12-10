@@ -121,3 +121,24 @@ void insertLastJoker(JokerList &L, adrJoker P) {
     }
 }
 
+void insertAfterJoker(JokerList &L, adrJoker Prec, adrJoker P) {
+    if (Prec == nullptr || P == nullptr || Prec == P) {
+        return;
+    }
+
+    if (!isNodeInJokerList(L, Prec) || isNodeInJokerList(L, P)) {
+        return;
+    }
+
+    adrJoker afterPrec = Prec->next;
+
+    P->prev = Prec;
+    P->next = afterPrec;
+    Prec->next = P;
+
+    if (afterPrec != nullptr) {
+        afterPrec->prev = P;
+    } else {
+        L.last = P;
+    }
+}
