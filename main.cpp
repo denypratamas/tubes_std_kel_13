@@ -59,3 +59,41 @@ void menuPilihKartu(Game &G) {
         cout << "Pilihan tidak valid." << endl;
     }
 }
+
+void menuBeliJoker(Game &G) {
+    cout << "\n=== SHOP === (Uang: $" << G.money << ", Slot: "
+         << countJokers(G.jokers) << "/" << MAX_JOKER << ")" << endl;
+    for (int i = 0; i < JUMLAH_KATALOG; i++) {
+        cout << i + 1 << ". " << katalog[i].name << " - " << katalog[i].description
+             << " ($" << katalog[i].price << ")" << endl;
+    }
+
+    int pilih = inputInt("Pilih Joker (0 = batal): ");
+    if (pilih == 0) return;
+    if (pilih < 1 || pilih > JUMLAH_KATALOG) {
+        cout << "Pilihan tidak valid." << endl;
+        return;
+    }
+
+    Joker j = katalog[pilih - 1];
+    if (buyJoker(G, j)) {
+        cout << j.name << " berhasil dibeli. Sisa uang: $" << G.money << endl;
+    } else if (countJokers(G.jokers) >= MAX_JOKER) {
+        cout << "Slot Joker penuh." << endl;
+    } else if (G.money < j.price) {
+        cout << "Uang tidak cukup." << endl;
+    } else {
+        cout << "Joker ini sudah kamu punya." << endl;
+    }
+}
+
+void menuJualJoker(Game &G) {
+    if (countJokers(G.jokers) == 0) {
+        cout << "Kamu belum punya Joker." << endl;
+        return;
+    }
+    showJokers(G.jokers);
+    int id = inputInt("Masukkan ID Joker yang dijual: ");
+    if (sellJoker(G, id)) cout << "Joker terjual. Uang sekarang: $" << G.money << endl;
+    else                  cout << "Joker tidak ditemukan." << endl;
+}
