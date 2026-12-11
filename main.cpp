@@ -97,3 +97,101 @@ void menuJualJoker(Game &G) {
     if (sellJoker(G, id)) cout << "Joker terjual. Uang sekarang: $" << G.money << endl;
     else                  cout << "Joker tidak ditemukan." << endl;
 }
+
+void menuUbahUrutan(Game &G) {
+    if (countJokers(G.jokers) < 2) {
+        cout << "Butuh minimal 2 Joker untuk mengubah urutan." << endl;
+        return;
+    }
+    showJokers(G.jokers);
+    int id = inputInt("Masukkan ID Joker yang dipindah: ");
+    int arah = inputInt("1 = geser ke kiri, 2 = geser ke kanan: ");
+
+    bool berhasil = false;
+    if (arah == 1) berhasil = moveJokerLeft(G.jokers, id);
+    else if (arah == 2) berhasil = moveJokerRight(G.jokers, id);
+
+    if (berhasil) cout << "Urutan Joker diubah." << endl;
+    else          cout << "Gagal (ID salah atau sudah di ujung list)." << endl;
+}
+
+int main() {
+    Game G;
+    initializeGame(G);
+    bool sudahMulai = false;
+    int pilih = -1;
+
+    while (pilih != 0) {
+        bool aktif = sudahMulai && !G.gameOver;
+
+        // Header singkat: status blind dan hand
+        if (aktif) {
+            cout << "\nAnte " << G.blind.ante << " | " << blindTypeToString(G.blind.type)
+                 << " | Target: " << G.blind.targetScore << endl;
+            cout << "Score: " << G.blind.currentScore << "/" << G.blind.targetScore
+                 << " | Hands: " << G.blind.handsRemaining
+                 << " | Discards: " << G.blind.discardsRemaining
+                 << " | Uang: $" << G.money << endl;
+            showHand(G.deck);
+        }
+
+        tampilMenu();
+        pilih = inputInt("Pilih menu: ");
+
+        // Menu 2-9 hanya bisa dipakai saat run sedang berjalan
+        if (pilih >= 3 && pilih <= 9 && !aktif) {
+            cout << "Mulai run dulu (menu 1)." << endl;
+            continue;
+        }
+
+        switch (pilih) {
+            case 1:
+                startNewRun(G);
+                sudahMulai = true;
+                break;
+            case 2:
+                showDeck(G.deck);
+                break;
+            case 3:
+                drawCards(G.deck, MAX_HAND);
+                break;
+            case 4:
+                menuPilihKartu(G);
+                break;
+            case 5:
+                playHand(G);
+                // Kalau target tercapai, langsung lanjut ke blind berikutnya
+                if (isBlindCleared(G.blind) && !G.gameOver) {
+                    nextBlind(G);
+                    cout << "Kamu bisa belanja Joker di menu 7." << endl;
+                }
+                if (G.runWon) cout << "\nRUN SELESAI - KAMU MENANG!" << endl;
+                else if (G.gameOver) cout << "\nGAME OVER. Pilih menu 1 untuk run baru." << endl;
+                break;
+            case 6:
+                discardSelectedCards(G);
+                break;
+            case 7:
+                menuBeliJoker(G);
+                break;
+            case 8:
+                menuJualJoker(G);
+                break;
+            case 9:
+                menuUbahUrutan(G);
+                break;
+            case 10:
+                if (sudahMulai) showGameStatus(G);
+                else cout << "Mulai run dulu (menu 1)." << endl;
+                break;
+            case 0:
+                cout << "Terima kasih sudah bermain!" << endl;
+                break;
+            default:
+                cout << "Menu tidak valid." << endl;
+        }
+    }
+
+    clearGame(G);
+    return 0;
+}

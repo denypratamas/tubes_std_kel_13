@@ -1,5 +1,5 @@
 #include "balatro.h"
-
+#include <cstdlib>
 
 void createDeck(Deck &D) {
     D.first = NULL;
