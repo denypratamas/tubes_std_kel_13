@@ -1,10 +1,12 @@
 #include "balatro.h"
 #include <cstdlib>
 
+// Menginisialisasi Deck kosong dengan mengatur pointer first menjadi NULL
 void createDeck(Deck &D) {
     D.first = NULL;
 }
 
+// Mengalokasikan dan mengembalikan node parent ElmSuit baru
 adrSuit createSuit(Suit suit) {
     adrSuit P = new ElmSuit;
     P->info = suit;
@@ -13,6 +15,7 @@ adrSuit createSuit(Suit suit) {
     return P;
 }
 
+// Mengalokasikan dan mengembalikan node child ElmCard baru
 adrCard createCard(infotypeCard data) {
     adrCard C = new ElmCard;
     C->info = data;
@@ -20,6 +23,7 @@ adrCard createCard(infotypeCard data) {
     return C;
 }
 
+// Menambahkan node suit P ke bagian akhir list suit pada Deck
 void insertSuit(Deck &D, adrSuit P) {
     if (P == NULL) return;
     if (D.first == NULL) {
@@ -33,6 +37,7 @@ void insertSuit(Deck &D, adrSuit P) {
     }
 }
 
+// Menambahkan node kartu C ke bagian akhir daftar child milik suit P
 void insertCard(adrSuit P, adrCard C) {
     if (P == NULL || C == NULL) return;
     if (P->firstChild == NULL) {
@@ -46,6 +51,7 @@ void insertCard(adrSuit P, adrCard C) {
     }
 }
 
+// Mencari dan mengembalikan pointer node suit tertentu di dalam Deck
 adrSuit searchSuit(Deck D, Suit suit) {
     adrSuit P = D.first;
     while (P != NULL) {
@@ -57,6 +63,7 @@ adrSuit searchSuit(Deck D, Suit suit) {
     return NULL;
 }
 
+// Mencari dan mengembalikan pointer node kartu berdasarkan ID-nya di seluruh Deck
 adrCard searchCard(Deck D, int id) {
     adrSuit P = D.first;
     while (P != NULL) {
@@ -72,6 +79,7 @@ adrCard searchCard(Deck D, int id) {
     return NULL;
 }
 
+// Menghapus dan mendealokasi kartu berdasarkan ID dari Deck
 void deleteCard(Deck &D, int id) {
     adrSuit P = D.first;
     while (P != NULL) {
@@ -94,6 +102,7 @@ void deleteCard(Deck &D, int id) {
     }
 }
 
+// Menampilkan seluruh isi Deck yang dikelompokkan berdasarkan suit
 void showDeck(Deck D) {
     adrSuit P = D.first;
     if (P == NULL) {
@@ -106,6 +115,7 @@ void showDeck(Deck D) {
     }
 }
 
+// Menampilkan semua kartu yang berada pada suit tertentu beserta statusnya
 void showCardsBySuit(Deck D, Suit suit) {
     adrSuit P = searchSuit(D, suit);
     if (P == NULL) {
@@ -131,6 +141,7 @@ void showCardsBySuit(Deck D, Suit suit) {
     cout << endl;
 }
 
+// Menghitung jumlah kartu di Deck yang memiliki status tertentu (IN_DECK, IN_HAND, PLAYED, DISCARDED)
 int countCardsByStatus(Deck D, CardStatus status) {
     int count = 0;
     adrSuit P = D.first;
@@ -147,6 +158,7 @@ int countCardsByStatus(Deck D, CardStatus status) {
     return count;
 }
 
+// Menghapus seluruh node kartu dan node suit dari memori lalu mengosongkan Deck
 void clearDeck(Deck &D) {
     adrSuit P = D.first;
     while (P != NULL) {
@@ -163,6 +175,7 @@ void clearDeck(Deck &D) {
     D.first = NULL;
 }
 
+// Membentuk deck standar 52 kartu (4 suit x 13 rank: 2 sampai Ace) dengan status IN_DECK
 void initializeStandardDeck(Deck &D) {
     clearDeck(D);
     Suit suits[4] = {HEART, DIAMOND, CLUB, SPADE};
@@ -184,6 +197,7 @@ void initializeStandardDeck(Deck &D) {
     }
 }
 
+// Menarik sejumlah kartu secara acak dari IN_DECK ke IN_HAND hingga maksimal MAX_HAND
 void drawCards(Deck &D, int amount) {
     int currentHand = countCardsByStatus(D, IN_HAND);
     if (currentHand >= MAX_HAND || amount <= 0) return;
@@ -219,6 +233,7 @@ void drawCards(Deck &D, int amount) {
     }
 }
 
+// Menampilkan daftar kartu yang sedang berada di tangan pemain (IN_HAND)
 void showHand(Deck D) {
     cout << "Hand saat ini (" << countCardsByStatus(D, IN_HAND) << "/" << MAX_HAND << "):" << endl;
     adrSuit P = D.first;
@@ -244,6 +259,7 @@ void showHand(Deck D) {
     }
 }
 
+// Menandai kartu di hand sebagai terpilih (selected) jika belum melebihi batas MAX_PLAY
 bool selectCard(Deck &D, int id) {
     adrCard C = searchCard(D, id);
     if (C == NULL) {
@@ -263,6 +279,7 @@ bool selectCard(Deck &D, int id) {
     return true;
 }
 
+// Membatalkan pilihan (unselect) pada kartu tertentu yang sedang berada di hand
 bool deselectCard(Deck &D, int id) {
     adrCard C = searchCard(D, id);
     if (C == NULL) {
@@ -279,6 +296,7 @@ bool deselectCard(Deck &D, int id) {
     return true;
 }
 
+// Membatalkan semua kartu yang sedang dipilih di hand
 void clearSelection(Deck &D) {
     adrSuit P = D.first;
     while (P != NULL) {
@@ -293,6 +311,7 @@ void clearSelection(Deck &D) {
     }
 }
 
+// Menghitung jumlah kartu di hand yang saat ini berstatus selected
 int countSelectedCards(Deck D) {
     int count = 0;
     adrSuit P = D.first;
@@ -309,6 +328,7 @@ int countSelectedCards(Deck D) {
     return count;
 }
 
+// Membuang kartu yang dipilih (DISCARDED), mengurangi jatah discard, lalu menarik kartu pengganti
 void discardSelectedCards(Game &G) {
     if (G.blind.discardsRemaining <= 0) {
         cout << "Jatah discard habis!" << endl;
@@ -340,6 +360,7 @@ void discardSelectedCards(Game &G) {
     cout << discardedCount << " kartu dibuang dan kartu pengganti telah ditarik." << endl;
 }
 
+// Mengembalikan status seluruh kartu di Deck menjadi IN_DECK dan tidak terpilih
 void resetDeck(Deck &D) {
     adrSuit P = D.first;
     while (P != NULL) {

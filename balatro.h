@@ -57,6 +57,7 @@ enum BlindType {
 // Parent : Suit
 // Child  : Playing Card
 
+// Menyimpan data satu kartu remi (ID, rank, suit, status, dan apakah sedang dipilih)
 struct Card {
     int id;
     int rank;
@@ -70,17 +71,20 @@ typedef Card infotypeCard;
 typedef struct ElmCard *adrCard;
 typedef struct ElmSuit *adrSuit;
 
+// Node child pada Multi Linked List yang menyimpan data kartu
 struct ElmCard {
     infotypeCard info;
     adrCard next;
 };
 
+// Node parent pada Multi Linked List yang merepresentasikan satu suit dan pointer ke daftar kartunya
 struct ElmSuit {
     Suit info;
     adrSuit next;
     adrCard firstChild;
 };
 
+// Struktur utama deck kartu berbasis Multi Linked List (berisi pointer ke suit pertama)
 struct Deck {
     adrSuit first;
 };
@@ -88,6 +92,7 @@ struct Deck {
 // DOUBLY LINKED LIST
 // Joker Management
 
+// Menyimpan data dan atribut sebuah kartu Joker (efek, syarat, dan harga)
 struct Joker {
     int id;
     string name;
@@ -108,12 +113,14 @@ struct Joker {
 typedef Joker infotypeJoker;
 typedef struct ElmJoker *adrJoker;
 
+// Node pada Doubly Linked List yang menyimpan satu Joker
 struct ElmJoker {
     infotypeJoker info;
     adrJoker next;
     adrJoker prev;
 };
 
+// Struktur Doubly Linked List untuk menyimpan daftar Joker yang dimiliki pemain
 struct JokerList {
     adrJoker first;
     adrJoker last;
@@ -121,12 +128,14 @@ struct JokerList {
 
 // SCORING SYSTEM
 
+// Menyimpan komponen perhitungan skor (chips, mult, dan total skor)
 struct Score {
     double chips;
     double mult;
     double total;
 };
 
+// Menyimpan informasi tipe kombinasi poker beserta base chips, base mult, dan levelnya
 struct PokerHand {
     HandType type;
     string name;
@@ -137,6 +146,7 @@ struct PokerHand {
 
 // GAME STATE
 
+// Menyimpan status Blind saat ini (tipe, ante, target skor, skor saat ini, sisa hand & discard)
 struct Blind {
     BlindType type;
     int ante;
@@ -146,6 +156,7 @@ struct Blind {
     int discardsRemaining;
 };
 
+// Menyimpan seluruh state permainan (deck, joker, tabel hand, blind, uang, dan status menang/kalah)
 struct Game {
     Deck deck;
     JokerList jokers;

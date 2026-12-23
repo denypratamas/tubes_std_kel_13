@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <ctime>
 
+// Mengembalikan target skor dasar berdasarkan tingkat Ante
 static long long getAnteBaseTarget(int ante) {
     switch (ante) {
         case 1: return 300;
@@ -12,6 +13,7 @@ static long long getAnteBaseTarget(int ante) {
     }
 }
 
+// Mengembalikan pengali target skor berdasarkan tipe Blind (Small, Big, Boss)
 static double getBlindMultiplier(BlindType type) {
     switch (type) {
         case SMALL_BLIND: return 1.0;
@@ -21,6 +23,7 @@ static double getBlindMultiplier(BlindType type) {
     }
 }
 
+// Mengembalikan hadiah uang dasar saat menyelesaikan tipe Blind tertentu
 static int getBlindReward(BlindType type) {
     switch (type) {
         case SMALL_BLIND: return 3;
@@ -30,6 +33,7 @@ static int getBlindReward(BlindType type) {
     }
 }
 
+// Mengonversi enum Suit menjadi string yang mudah dibaca
 string suitToString(Suit suit) {
     switch (suit) {
         case HEART:   return "Heart";
@@ -40,6 +44,7 @@ string suitToString(Suit suit) {
     }
 }
 
+// Mengonversi nilai rank kartu (2-14) menjadi string (2-10, J, Q, K, A)
 string rankToString(int rank) {
     if (rank >= 2 && rank <= 10) {
         return to_string(rank);
@@ -54,6 +59,7 @@ string rankToString(int rank) {
     }
 }
 
+// Mengonversi enum HandType menjadi nama kombinasi poker dalam bentuk string
 string handTypeToString(HandType type) {
     switch (type) {
         case HIGH_CARD:       return "High Card";
@@ -69,6 +75,7 @@ string handTypeToString(HandType type) {
     }
 }
 
+// Mengonversi enum BlindType menjadi nama Blind dalam bentuk string
 string blindTypeToString(BlindType type) {
     switch (type) {
         case SMALL_BLIND: return "Small Blind";
@@ -78,6 +85,7 @@ string blindTypeToString(BlindType type) {
     }
 }
 
+// Menginisialisasi data Blind (ante, tipe, target skor, sisa hand, dan sisa discard)
 void initializeBlind(Blind &B, int ante, BlindType type) {
 
     if (ante < 1) ante = 1;
@@ -93,6 +101,7 @@ void initializeBlind(Blind &B, int ante, BlindType type) {
     B.discardsRemaining = MAX_DISCARDS;
 }
 
+// Memainkan kartu yang dipilih, menghitung skor, memperbarui status kartu, lalu menarik kartu baru
 void playHand(Game &G) {
     if (G.gameOver || G.runWon) {
         cout << "Run sudah selesai. Mulai run baru untuk bermain lagi." << endl;
@@ -152,14 +161,17 @@ void playHand(Game &G) {
     }
 }
 
+// Mengecek apakah skor saat ini sudah mencapai atau melampaui target skor Blind
 bool isBlindCleared(Blind B) {
     return B.currentScore >= B.targetScore;
 }
 
+// Mengecek apakah Blind gagal (jatah hand habis sebelum target skor tercapai)
 bool isBlindFailed(Blind B) {
     return (B.handsRemaining <= 0 && !isBlindCleared(B));
 }
 
+// Memproses hadiah uang dan memajukan permainan ke Blind atau Ante berikutnya
 void nextBlind(Game &G) {
     if (G.gameOver || G.runWon) {
         cout << "Tidak ada Blind berikutnya karena run sudah selesai." << endl;
@@ -212,6 +224,7 @@ void nextBlind(Game &G) {
     showBlindStatus(G.blind);
 }
 
+// Menampilkan informasi status Blind saat ini ke layar
 void showBlindStatus(Blind B) {
     cout << "\n========== BLIND STATUS ==========" << endl;
     cout << "Ante             : " << B.ante << endl;
@@ -223,6 +236,7 @@ void showBlindStatus(Blind B) {
     cout << "==================================" << endl;
 }
 
+// Menaikkan level suatu tipe Poker Hand beserta penambahan base chips dan base mult
 void upgradePokerHand(Game &G, HandType type) {
     if (type < HIGH_CARD || type > STRAIGHT_FLUSH) {
         cout << "Tipe Poker Hand tidak valid." << endl;
@@ -237,6 +251,7 @@ void upgradePokerHand(Game &G, HandType type) {
          << G.handTypes[type].level << "! Base Chips +10 dan Base Mult +1." << endl;
 }
 
+// Menginisialisasi seluruh komponen awal Game (seed random, deck, joker list, hand types, dan blind)
 void initializeGame(Game &G) {
 
     srand(static_cast<unsigned int>(time(NULL)));
@@ -252,6 +267,7 @@ void initializeGame(Game &G) {
     G.runWon = false;
 }
 
+// Memulai run baru dari Ante 1 Small Blind dengan uang awal dan menarik kartu awal ke hand
 void startNewRun(Game &G) {
 
     clearJokerList(G.jokers);
@@ -271,6 +287,7 @@ void startNewRun(Game &G) {
     showHand(G.deck);
 }
 
+// Menampilkan ringkasan status permainan saat ini (uang, ante, blind, skor, jumlah joker, status run)
 void showGameStatus(Game G) {
     cout << "\n============= GAME STATUS =============" << endl;
     cout << "Uang             : $" << G.money << endl;
@@ -292,6 +309,7 @@ void showGameStatus(Game G) {
     cout << "=======================================" << endl;
 }
 
+// Membersihkan memori Deck dan JokerList serta mereset state Game saat program berakhir
 void clearGame(Game &G) {
     clearDeck(G.deck);
     clearJokerList(G.jokers);

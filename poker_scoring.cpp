@@ -1,5 +1,6 @@
 #include "balatro.h"
 
+// Menginisialisasi tabel 9 jenis kombinasi Poker Hand beserta base chips, base mult, dan level awalnya
 void initializeHandTypes(Game &G) {
     G.handTypes[HIGH_CARD]       = {HIGH_CARD, "High Card", 5, 1, 1};
     G.handTypes[PAIR]            = {PAIR, "Pair", 10, 2, 1};
@@ -12,6 +13,7 @@ void initializeHandTypes(Game &G) {
     G.handTypes[STRAIGHT_FLUSH]  = {STRAIGHT_FLUSH, "Straight Flush", 100, 8, 1};
 }
 
+// Mengambil semua kartu yang sedang dipilih di hand ke dalam array cards dan mengembalikan jumlahnya
 int getSelectedCards(Deck D, adrCard cards[]) {
     int n = 0;
     adrSuit P = D.first;
@@ -28,6 +30,7 @@ int getSelectedCards(Deck D, adrCard cards[]) {
     return n;
 }
 
+// Menghitung frekuensi kemunculan setiap rank (2-14) dari daftar kartu yang diberikan
 void countRanks(adrCard cards[], int n, int rankCount[]) {
     for (int r = 0; r <= 14; r++) {
         rankCount[r] = 0;
@@ -40,6 +43,7 @@ void countRanks(adrCard cards[], int n, int rankCount[]) {
     }
 }
 
+// Menghitung frekuensi kemunculan setiap suit (0-3) dari daftar kartu yang diberikan
 void countSuits(adrCard cards[], int n, int suitCount[]) {
     for (int s = 0; s < 4; s++) {
         suitCount[s] = 0;
@@ -49,6 +53,7 @@ void countSuits(adrCard cards[], int n, int suitCount[]) {
     }
 }
 
+// Mengecek apakah 5 kartu yang dimainkan membentuk kombinasi Flush (semua suit sama)
 bool isFlush(adrCard cards[], int n) {
     if (n != 5) return false;
     int suitCount[4];
@@ -61,6 +66,7 @@ bool isFlush(adrCard cards[], int n) {
     return false;
 }
 
+// Mengecek apakah 5 kartu yang dimainkan membentuk kombinasi Straight (rank berurutan)
 bool isStraight(adrCard cards[], int n) {
     if (n != 5) return false;
     int rankCount[15];
@@ -90,6 +96,7 @@ bool isStraight(adrCard cards[], int n) {
     return false;
 }
 
+// Mengevaluasi kartu yang dipilih di Deck dan menentukan tipe kombinasi Poker Hand tertinggi
 HandType evaluatePokerHand(Deck D) {
     adrCard cards[MAX_PLAY];
     int n = getSelectedCards(D, cards);
@@ -122,6 +129,7 @@ HandType evaluatePokerHand(Deck D) {
     return HIGH_CARD;
 }
 
+// Memfilter kartu mana saja yang ikut dihitung skornya (scoring cards) sesuai tipe HandType
 int getScoringCards(adrCard cards[], int n, HandType type, adrCard scoringCards[]) {
     int count = 0;
     if (n == 0) return 0;
@@ -169,6 +177,7 @@ int getScoringCards(adrCard cards[], int n, HandType type, adrCard scoringCards[
     return count;
 }
 
+// Menampilkan nama, level, base chips, dan base mult dari tipe Poker Hand tertentu
 void showPokerHandInfo(Game G, HandType type) {
     PokerHand ph = G.handTypes[type];
     cout << "Poker Hand: " << ph.name << " (Lv." << ph.level << ")"
@@ -176,6 +185,7 @@ void showPokerHandInfo(Game G, HandType type) {
          << " | Base Mult: " << ph.baseMult << endl;
 }
 
+// Mengembalikan nilai chips dari satu kartu (2-10 sesuai angka, J/Q/K = 10, Ace = 11)
 int getCardChips(Card C) {
     if (C.rank >= 2 && C.rank <= 10) {
         return C.rank;
@@ -188,6 +198,7 @@ int getCardChips(Card C) {
     }
 }
 
+// Menghitung skor awal (base chips dan base mult) berdasarkan tipe Poker Hand
 Score calculateBaseScore(Game G, HandType type) {
     Score S;
     S.chips = G.handTypes[type].baseChips;
@@ -196,6 +207,7 @@ Score calculateBaseScore(Game G, HandType type) {
     return S;
 }
 
+// Menambahkan nilai chips dari setiap scoring card ke dalam struktur Score
 void applyCardScore(Deck D, HandType type, Score &S) {
     adrCard cards[MAX_PLAY];
     int n = getSelectedCards(D, cards);
@@ -215,6 +227,7 @@ void applyCardScore(Deck D, HandType type, Score &S) {
     S.total = S.chips * S.mult;
 }
 
+// Menerapkan efek semua Joker aktif secara berurutan dari kiri ke kanan pada Score
 void applyJokerEffects(JokerList L, Deck D, HandType type, Score &S) {
     adrCard cards[MAX_PLAY];
     int n = getSelectedCards(D, cards);
@@ -258,6 +271,7 @@ void applyJokerEffects(JokerList L, Deck D, HandType type, Score &S) {
     S.total = S.chips * S.mult;
 }
 
+// Menghitung skor akhir dengan menggabungkan base score, skor kartu, dan efek Joker
 Score calculateFinalScore(Game G, HandType type) {
     Score S = calculateBaseScore(G, type);
     applyCardScore(G.deck, type, S);
@@ -266,6 +280,7 @@ Score calculateFinalScore(Game G, HandType type) {
     return S;
 }
 
+// Menampilkan rincian akhir Chips, Mult, dan total Hand Score ke layar
 void showScoreBreakdown(Score S) {
     cout << "Final -> Chips: " << S.chips
          << " | Mult: " << S.mult

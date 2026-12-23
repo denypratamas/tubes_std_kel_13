@@ -2,6 +2,7 @@
 
 namespace {
     
+    // Mengecek apakah pointer node target sudah berada di dalam JokerList
     bool isNodeInJokerList(JokerList L, adrJoker target) {
     adrJoker current = L.first;
 
@@ -15,6 +16,7 @@ namespace {
     return false;
 }
 
+    // Mengonversi enum JokerEffect menjadi nama string efek
     const char* jokerEffectName(JokerEffect effect) {
     switch (effect) {
         case ADD_CHIPS:
@@ -28,6 +30,7 @@ namespace {
     }
 }
 
+// Mengonversi enum HandType menjadi nama kombinasi hand untuk tampilan Joker
 const char* jokerHandName(HandType type) {
     switch (type) {
         case HIGH_CARD:
@@ -53,6 +56,7 @@ const char* jokerHandName(HandType type) {
     }
 }
 
+// Mengonversi enum Suit menjadi nama suit untuk tampilan syarat Joker
 const char* jokerSuitName(Suit suit) {
     switch (suit) {
         case HEART:
@@ -72,11 +76,13 @@ const char* jokerSuitName(Suit suit) {
 
 // DOUBLY LINKED LIST JOKER
 
+// Menginisialisasi Doubly Linked List Joker kosong (first dan last = nullptr)
 void createJokerList(JokerList &L) {
     L.first = nullptr;
     L.last = nullptr;
 }
 
+// Mengalokasikan dan mengembalikan node ElmJoker baru dengan data yang diberikan
 adrJoker createJoker(infotypeJoker data) {
     adrJoker P = new ElmJoker;
 
@@ -87,6 +93,7 @@ adrJoker createJoker(infotypeJoker data) {
     return P;
 }
 
+// Menambahkan node Joker P di awal Doubly Linked List
 void insertFirstJoker(JokerList &L, adrJoker P) {
     if (P == nullptr || isNodeInJokerList(L, P)) {
         return;
@@ -104,6 +111,7 @@ void insertFirstJoker(JokerList &L, adrJoker P) {
     }
 }
 
+// Menambahkan node Joker P di akhir Doubly Linked List
 void insertLastJoker(JokerList &L, adrJoker P) {
     if (P == nullptr || isNodeInJokerList(L, P)) {
         return;
@@ -121,6 +129,7 @@ void insertLastJoker(JokerList &L, adrJoker P) {
     }
 }
 
+// Menyisipkan node Joker P tepat setelah node Prec di dalam Doubly Linked List
 void insertAfterJoker(JokerList &L, adrJoker Prec, adrJoker P) {
     if (Prec == nullptr || P == nullptr || Prec == P) {
         return;
@@ -143,6 +152,7 @@ void insertAfterJoker(JokerList &L, adrJoker Prec, adrJoker P) {
     }
 }
 
+// Menghapus node pertama dari JokerList dan menyimpannya ke parameter P
 void deleteFirstJoker(JokerList &L, adrJoker &P) {
     P = nullptr;
 
@@ -165,6 +175,7 @@ void deleteFirstJoker(JokerList &L, adrJoker &P) {
     P->prev = nullptr;
 }
 
+// Menghapus node terakhir dari JokerList dan menyimpannya ke parameter P
 void deleteLastJoker(JokerList &L, adrJoker &P) {
     P = nullptr;
 
@@ -187,6 +198,7 @@ void deleteLastJoker(JokerList &L, adrJoker &P) {
     P->prev = nullptr;
 }
 
+// Menghapus node tepat setelah Prec dari JokerList dan menyimpannya ke parameter P
 void deleteAfterJoker(JokerList &L, adrJoker Prec, adrJoker &P) {
     P = nullptr;
 
@@ -209,6 +221,7 @@ void deleteAfterJoker(JokerList &L, adrJoker Prec, adrJoker &P) {
     P->prev = nullptr;
 }
 
+// Mencari dan mengembalikan pointer node Joker berdasarkan ID-nya
 adrJoker searchJoker(JokerList L, int id) {
     adrJoker P = L.first;
 
@@ -222,6 +235,7 @@ adrJoker searchJoker(JokerList L, int id) {
     return nullptr;
 }
 
+// Menampilkan seluruh Joker dari depan ke belakang (first -> last)
 void showJokers(JokerList L) {
     if (L.first == nullptr) {
         cout << "Joker list kosong." << endl;
@@ -261,6 +275,7 @@ void showJokers(JokerList L) {
     cout << "=================================================" << endl;
 }
 
+// Menampilkan seluruh Joker secara terbalik dari belakang ke depan (last -> first)
 void showJokersReverse(JokerList L) {
     if (L.last == nullptr) {
         cout << "Joker list kosong." << endl;
@@ -300,6 +315,7 @@ void showJokersReverse(JokerList L) {
     cout << "=================================================" << endl;
 }
 
+// Menghitung total jumlah Joker yang tersimpan di dalam JokerList
 int countJokers(JokerList L) {
     int count = 0;
     adrJoker P = L.first;
@@ -312,6 +328,7 @@ int countJokers(JokerList L) {
     return count;
 }
 
+// Menghapus seluruh node Joker dari memori dan mengosongkan JokerList
 void clearJokerList(JokerList &L) {
     adrJoker P = L.first;
 
@@ -327,6 +344,7 @@ void clearJokerList(JokerList &L) {
 
 // Joker Mechanic
 
+// Mengecek apakah efek Joker aktif untuk kombinasi HandType yang dimainkan
 bool isJokerActive(Joker J, HandType type) {
     if (J.conditional) {
         return J.requiredHand == type;
@@ -335,6 +353,7 @@ bool isJokerActive(Joker J, HandType type) {
     return true;
 }
 
+// Menggeser posisi Joker dengan ID tertentu satu langkah ke kiri dalam JokerList
 bool moveJokerLeft(JokerList &L, int id) {
     adrJoker P = searchJoker(L, id);
 
@@ -367,6 +386,7 @@ bool moveJokerLeft(JokerList &L, int id) {
     return true;
 }
 
+// Menggeser posisi Joker dengan ID tertentu satu langkah ke kanan dalam JokerList
 bool moveJokerRight(JokerList &L, int id) {
     adrJoker P = searchJoker(L, id);
 
@@ -399,6 +419,7 @@ bool moveJokerRight(JokerList &L, int id) {
     return true;
 }
 
+// Membeli Joker baru jika slot tersedia, uang cukup, dan belum dimiliki, lalu menambahkannya ke list
 bool buyJoker(Game &G, Joker data) {
     if (data.price < 0) {
         return false;
@@ -427,6 +448,7 @@ bool buyJoker(Game &G, Joker data) {
     return true;
 }
 
+// Menjual Joker berdasarkan ID, menghapusnya dari list, dan menambahkan setengah harganya ke uang pemain
 bool sellJoker(Game &G, int id) {
     adrJoker target = searchJoker(G.jokers, id);
 

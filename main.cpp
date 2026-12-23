@@ -1,6 +1,7 @@
 #include "balatro.h"
 #include <iostream>
 using namespace std;
+// Katalog daftar Joker yang tersedia untuk dibeli di shop
 const int JUMLAH_KATALOG = 7;
 
 Joker katalog[JUMLAH_KATALOG] = {
@@ -13,6 +14,7 @@ Joker katalog[JUMLAH_KATALOG] = {
     {7, "Joker Chips",  "+20 Chips",                     ADD_CHIPS,     20, false, HIGH_CARD, false, HEART,   3}
 };
 
+// Membaca input bilangan bulat dari pengguna dengan validasi error input
 int inputInt(string pesan) {
     int x;
     cout << pesan;
@@ -24,6 +26,7 @@ int inputInt(string pesan) {
     return x;
 }
 
+// Menampilkan daftar menu utama simulator Balatro
 void tampilMenu() {
     cout << "\n=== BALATRO SIMULATOR ===" << endl;
     cout << "1. Mulai Run" << endl;
@@ -39,6 +42,7 @@ void tampilMenu() {
     cout << "0. Keluar" << endl;
 }
 
+// Menangani sub-menu untuk memilih, membatalkan, atau mereset pilihan kartu di hand
 void menuPilihKartu(Game &G) {
     showHand(G.deck);
     cout << "1. Pilih kartu | 2. Batalkan kartu | 3. Batalkan semua" << endl;
@@ -60,6 +64,7 @@ void menuPilihKartu(Game &G) {
     }
 }
 
+// Menangani sub-menu shop untuk menampilkan katalog dan membeli Joker
 void menuBeliJoker(Game &G) {
     cout << "\n=== SHOP === (Uang: $" << G.money << ", Slot: "
          << countJokers(G.jokers) << "/" << MAX_JOKER << ")" << endl;
@@ -87,6 +92,7 @@ void menuBeliJoker(Game &G) {
     }
 }
 
+// Menangani sub-menu untuk menampilkan Joker yang dimiliki dan menjualnya
 void menuJualJoker(Game &G) {
     if (countJokers(G.jokers) == 0) {
         cout << "Kamu belum punya Joker." << endl;
@@ -98,6 +104,7 @@ void menuJualJoker(Game &G) {
     else                  cout << "Joker tidak ditemukan." << endl;
 }
 
+// Menangani sub-menu untuk menggeser urutan Joker ke kiri atau ke kanan
 void menuUbahUrutan(Game &G) {
     if (countJokers(G.jokers) < 2) {
         cout << "Butuh minimal 2 Joker untuk mengubah urutan." << endl;
@@ -115,12 +122,14 @@ void menuUbahUrutan(Game &G) {
     else          cout << "Gagal (ID salah atau sudah di ujung list)." << endl;
 }
 
+// Fungsi utama program: menginisialisasi game dan menjalankan loop menu interaktif
 int main() {
     Game G;
-    initializeGame(G);
-    bool sudahMulai = false;
+    initializeGame(G);      // Inisialisasi awal seluruh state game
+    bool sudahMulai = false; // Penanda apakah pemain sudah memulai run
     int pilih = -1;
 
+    // Loop utama selama pengguna belum memilih menu keluar (0)
     while (pilih != 0) {
         bool aktif = sudahMulai && !G.gameOver;
 
@@ -144,6 +153,7 @@ int main() {
             continue;
         }
 
+        // Eksekusi aksi sesuai pilihan menu pengguna
         switch (pilih) {
             case 1:
                 startNewRun(G);
@@ -192,6 +202,7 @@ int main() {
         }
     }
 
+    // Bersihkan seluruh alokasi memori sebelum program selesai
     clearGame(G);
     return 0;
 }
